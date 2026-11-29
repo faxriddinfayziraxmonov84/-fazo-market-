@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b"><title>FAZO MARKET</title>
+<style>
+:root{--g:#c9a24b;--k:#0b0b0b;--l:#f6f3ec;--m:#777}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:var(--k)}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:20;background:var(--k);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top))}
+header div{display:flex;gap:12px;align-items:center}
+.logo{font:700 21px Georgia,serif;letter-spacing:3px}.logo b{color:var(--g);font:400 12px system-ui;letter-spacing:6px;margin-left:8px}
+header button{background:none;border:1px solid var(--g);color:var(--g);border-radius:20px;padding:4px 12px}
+.cartb{position:relative;font-size:22px}.cartb i{position:absolute;top:-6px;right:-9px;background:var(--g);color:#000;font:700 11px sans-serif;border-radius:9px;padding:1px 6px}.cartb i:empty{display:none}
+.hero{background:linear-gradient(135deg,#0b0b0b,#2b2110) center/cover;color:#fff;padding:56px 22px;text-align:center}
+.hero small{color:var(--g);letter-spacing:6px}.hero h1{font:400 34px/1.15 Georgia,serif;margin:10px 0}.hero p{opacity:.8;margin-bottom:22px}
+.pad{padding:16px;max-width:900px;margin:auto}.c{text-align:center;padding:30px 0}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:4px 0 10px;background:#fff}
+input[type=checkbox],input[type=radio]{width:auto;margin:0 8px 0 0}
+label{display:block;font-size:13px;color:var(--m)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid #ddd;background:#fff;border-radius:20px;padding:7px 15px;cursor:pointer;transition:.2s}
+.chip.on{background:var(--k);color:var(--g);border-color:var(--k)}
+.gb,.ob,.dg{border:0;border-radius:12px;padding:12px 18px;cursor:pointer;font-weight:600;display:inline-block;text-align:center;transition:transform .15s}
+.gb{background:var(--g);color:#000}.ob{background:#fff;border:1px solid var(--k)}.dg{background:#fff;border:1px solid #c33;color:#c33}
+.gb:active,.ob:active,.dg:active{transform:scale(.96)}.full{width:100%;margin-top:10px}
+details{margin-bottom:12px}summary{cursor:pointer;color:var(--m)}.fg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border:1px solid #eee;border-radius:14px;overflow:hidden;animation:up .45s both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.im{display:block;position:relative;aspect-ratio:3/4;background:var(--l)}.im img{width:100%;height:100%;object-fit:cover}
+.im span,.ph{display:flex;align-items:center;justify-content:center;height:100%;color:var(--g);font:24px Georgia,serif;letter-spacing:4px}
+.im em{position:absolute;top:8px;left:8px;background:var(--g);font:700 12px sans-serif;padding:3px 8px;border-radius:10px;font-style:normal}
+.ci{padding:10px}.ci>a{display:block;font-weight:600;min-height:44px}.pr{font-weight:700;margin:4px 0 8px}.pr s{color:var(--m);font-weight:400;font-size:12px}
+.bt{display:flex;gap:6px}.bt button{flex:1;padding:9px 4px;font-size:13px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--l)}.gal img,.gal .ph{flex:none;width:100%;max-height:70vh;object-fit:cover;scroll-snap-align:center;aspect-ratio:3/4}
+.big{font-size:22px}.ok{color:#2a7a3b}.no{color:#c33}.desc{margin:14px 0;white-space:pre-line}
+.qty{display:flex;align-items:center;gap:12px}.qty button{width:34px;height:34px;border-radius:50%;border:1px solid #ccc;background:#fff}
+.sticky{position:sticky;bottom:0;background:#fff;padding:10px 0;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.ci2{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee}.ci2 img,.ci2 .ph{width:80px;height:100px;object-fit:cover;border-radius:8px;flex:none}.ci2 small{display:block;color:var(--m)}
+.x{margin-left:auto;color:#c33!important}.tot{background:var(--l);padding:14px;border-radius:12px;margin:14px 0;line-height:1.8}
+.rad{display:flex;align-items:center;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;color:var(--k);font-size:15px}.rad span{flex:1}
+.note{background:#fbf6e8;border-left:3px solid var(--g);padding:10px;margin:10px 0;font-size:13px}
+.box{border:1px solid #e5e5e5;border-radius:12px;padding:14px;margin:12px 0}.lnk{display:block;text-align:center;font-weight:700;background:var(--k);color:var(--g)}
+.cn{font:700 22px monospace;letter-spacing:2px;margin:6px 0}
+footer{background:var(--k);color:#aaa;text-align:center;padding:28px 16px 40px;margin-top:30px;font-size:13px}footer a{color:var(--g)}.fl{display:flex;gap:16px;justify-content:center;margin:14px 0}.adm{opacity:.4}
+.fab{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));background:var(--g);color:#000;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 14px #0004;z-index:15}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--k);color:var(--g);padding:10px 18px;border-radius:20px;z-index:50;opacity:0;transition:.3s;pointer-events:none;max-width:90%;text-align:center}#toast.on{opacity:1}
+.tabs{display:flex;overflow-x:auto;background:var(--l);scrollbar-width:none}.tabs button{flex:none;border:0;background:none;padding:13px 16px;font-weight:600}.tabs button.on{border-bottom:3px solid var(--g)}
+.row{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px;border:1px solid #eee;border-radius:12px;margin:8px 0;cursor:pointer}.r{text-align:right}
+.th{width:50px;height:60px;object-fit:cover;border-radius:6px}.bd{font-size:11px;padding:2px 8px;border-radius:10px;background:#fde;color:#a22}.bd.paid{background:#dfd;color:#262}
+.login{max-width:340px;margin:12vh auto;padding:20px;text-align:center}.login .logo{margin-bottom:24px;color:var(--k)}
+.pim{position:relative;flex:none}.pim img{width:70px;height:90px;object-fit:cover;border-radius:8px}.pim button{position:absolute;top:2px;right:2px;border:0;background:#000a;color:#fff;border-radius:50%;width:22px;height:22px}
+</style></head><body><div id="app"></div><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=localStorage.lang||'ru';
+const D={ru:{cur:'сум',search:'Поиск товаров…',all:'Все',new:'Новинки',pop:'Популярное',sale:'Скидки',filters:'Фильтры',from:'Цена от',to:'Цена до',size:'Размер',color:'Цвет',any:'любой',buy:'Купить',add:'В корзину',order:'Заказать',cart:'Корзина',empty:'Здесь пока пусто',in:'В наличии',out:'Нет в наличии',dl:'Доставка из Турции',qty:'Количество',total:'Итого',deliv:'Доставка',sub:'Товары',name:'Имя',phone:'Телефон',city:'Город',addr:'Адрес доставки',note:'Комментарий',dm:'Способ доставки',courier:'Курьером',post:'Почтой по Узбекистану',pickup:'Самовывоз',pm:'Способ оплаты',card:'Перевод на карту',payme:'Payme',click:'Click',place:'Оформить заказ',added:'Добавлено в корзину',pick:'Выберите размер и цвет',err:'Не получилось. Проверьте данные и повторите',info:'Доставка и оплата',hero1:'Турецкая одежда',hero2:'Из Турции прямо в Узбекистан',shop:'Смотреть коллекцию',nf:'Страница не найдена',back:'На главную',ordnum:'Заказ оформлен №',wait:'Ожидает оплаты. Заказ уйдёт в работу после подтверждения оплаты администратором.',copy:'Скопировать номер',copied:'Скопировано',upl:'После оплаты отправьте чек (фото или PDF)',sendrc:'Отправить чек',choose:'Выберите файл',rcok:'Чек отправлен. Администратор проверит платёж.',norek:'Реквизиты ещё не настроены. Свяжитесь с магазином.',days:'Срок доставки',fees:'Стоимость доставки',prepay:'Предоплата',cancel:'Условия отмены',ret:'Условия возврата',contacts:'Контакты'},
+uz:{cur:'so‘m',search:'Mahsulot qidirish…',all:'Hammasi',new:'Yangi',pop:'Ommabop',sale:'Chegirma',filters:'Filtrlar',from:'Narx (dan)',to:'Narx (gacha)',size:'O‘lcham',color:'Rang',any:'har qanday',buy:'Sotib olish',add:'Savatga',order:'Buyurtma',cart:'Savat',empty:'Hozircha bo‘sh',in:'Mavjud',out:'Mavjud emas',dl:'Turkiyadan yetkazish',qty:'Soni',total:'Jami',deliv:'Yetkazish',sub:'Mahsulotlar',name:'Ism',phone:'Telefon',city:'Shahar',addr:'Yetkazish manzili',note:'Izoh',dm:'Yetkazish usuli',courier:'Kuryer orqali',post:'O‘zbekiston bo‘ylab pochta',pickup:'Olib ketish',pm:'To‘lov usuli',card:'Kartaga o‘tkazma',payme:'Payme',click:'Click',place:'Buyurtma berish',added:'Savatga qo‘shildi',pick:'O‘lcham va rangni tanlang',err:'Xatolik. Ma’lumotlarni tekshirib, qayta urining',info:'Yetkazish va to‘lov',hero1:'Turk kiyimlari',hero2:'Turkiyadan to‘g‘ridan-to‘g‘ri O‘zbekistonga',shop:'Kolleksiyani ko‘rish',nf:'Sahifa topilmadi',back:'Bosh sahifa',ordnum:'Buyurtma qabul qilindi №',wait:'To‘lov kutilmoqda. Administrator to‘lovni tasdiqlagach buyurtma ishga tushadi.',copy:'Raqamni nusxalash',copied:'Nusxalandi',upl:'To‘lovdan so‘ng chekni yuboring (rasm yoki PDF)',sendrc:'Chekni yuborish',choose:'Fayl tanlang',rcok:'Chek yuborildi. Administrator to‘lovni tekshiradi.',norek:'Rekvizitlar hali sozlanmagan. Do‘kon bilan bog‘laning.',days:'Yetkazish muddati',fees:'Yetkazish narxi',prepay:'Oldindan to‘lov',cancel:'Bekor qilish shartlari',ret:'Qaytarish shartlari',contacts:'Aloqa'}};
+const t=k=>D[lang][k]||D.ru[k]||k;
+const fmt=n=>Number(n||0).toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' '+t('cur');
+const L=(p,k)=>p[k+'_'+lang]||p[k+'_ru']||'';
+const g=k=>S[k+'_'+lang]||S[k+'_ru']||S[k]||'';
+const toast=m=>{const e=$('#toast');e.textContent=m;e.className='on';clearTimeout(toast.i);toast.i=setTimeout(()=>e.className='',2500)};
+const nf=()=>`<div class="pad c">${t('nf')}<br><br><a class="gb" href="#/">${t('back')}</a></div>`;
+const setLang=()=>{lang=lang=='ru'?'uz':'ru';localStorage.lang=lang;route()};
+let S={},C=[],P=[],adm=false,cart=[];
+try{cart=JSON.parse(localStorage.cart||'[]')}catch(e){}
+async function load(){const[s,c,p]=await Promise.all([sb.from('admin_settings').select('*'),sb.from('categories').select('*').order('sort'),sb.from('products').select('*').order('created_at',{ascending:false})]);const e=s.error||c.error||p.error;if(e)throw e;S=Object.fromEntries(s.data.map(r=>[r.key,r.value]));C=c.data;P=p.data}
+const saveCart=()=>{localStorage.cart=JSON.stringify(cart);badge()};
+const badge=()=>{const b=$('#cb');if(b)b.textContent=cart.reduce((s,i)=>s+i.qty,0)||''};
+function addCart(id,size,color,q){const i=cart.find(x=>x.id==id&&x.size==size&&x.color==color);i?i.qty=Math.min(20,i.qty+q):cart.push({id,size,color,qty:q});saveCart();toast(t('added'))}
+const lines=()=>{cart=cart.filter(i=>P.some(p=>p.id==i.id&&p.active));return cart.map(i=>({...i,p:P.find(p=>p.id==i.id)}))};
+const sub=()=>lines().reduce((s,l)=>s+l.p.price*l.qty,0);
+const head=()=>`<header><a href="#/" class="logo">FAZO<b>MARKET</b></a><div><button onclick="setLang()">${lang=='ru'?'UZ':'RU'}</button><a href="#/cart" class="cartb">🛍<i id="cb"></i></a></div></header>`;
+function foot(){const tg=S.contact_tg,wa=S.contact_wa,ig=S.contact_ig;const lk=(u,n)=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`;
+return `${tg?`<a class="fab" href="https://t.me/${esc(tg.replace('@',''))}" target="_blank" rel="noopener">✈</a>`:''}<footer><div class="logo" style="color:#fff">FAZO<b>MARKET</b></div><div class="fl">${[tg&&lk('https://t.me/'+esc(tg.replace('@','')),'Telegram'),wa&&lk('https://wa.me/'+esc(wa.replace(/\D/g,'')),'WhatsApp'),ig&&lk('https://instagram.com/'+esc(ig.replace('@','')),'Instagram')].filter(Boolean).join('')}</div>${S.contact_phone?`<p>${esc(S.contact_phone)}</p>`:''}<a href="#/info">${t('info')}</a> · <a href="#/admin" class="adm">Admin</a></footer>`}
+async function route(){const[,a,b]=(location.hash.slice(1)||'/').split('/');scrollTo(0,0);
+if(a=='admin')return vAdmin();
+if(adm){adm=false;try{await load()}catch(e){}}
+app.innerHTML=head()+'<main id="m"></main>'+foot();
+$('#m').innerHTML=a=='p'?vProduct(b):a=='cart'?vCart():a=='checkout'?vCheckout():a=='pay'?vPay(b):a=='info'?vInfo():vHome();
+if(!a)upd();if(a=='checkout'&&$('#df'))recalc();badge()}
+/* ---------- витрина ---------- */
+let F={};
+const filtered=()=>P.filter(p=>p.active&&(!F.cat||p.category_id==F.cat)&&(F.sec=='all'||(F.sec=='new'&&p.is_new)||(F.sec=='pop'&&p.is_popular)||(F.sec=='sale'&&p.old_price>p.price))&&(!F.q||(p.name_ru+' '+p.name_uz).toLowerCase().includes(F.q.toLowerCase()))&&(!F.min||p.price>=+F.min)&&(!F.max||p.price<=+F.max)&&(!F.size||(p.sizes||[]).includes(F.size))&&(!F.color||(p.colors||[]).includes(F.color)));
+function vHome(){F={cat:'',sec:'all',q:'',min:'',max:'',size:'',color:''};
+const sz=[...new Set(P.flatMap(p=>p.sizes||[]))],co=[...new Set(P.flatMap(p=>p.colors||[]))];
+const opt=a=>a.map(x=>`<option>${esc(x)}</option>`).join('');
+return `<section class="hero" ${S.hero_image?`style="background-image:linear-gradient(#000a,#000a),url('${esc(S.hero_image)}')"`:''}><small>FAZO MARKET</small><h1>${t('hero1')}</h1><p>${t('hero2')}</p><button class="gb" onclick="$('#grid').scrollIntoView({behavior:'smooth'})">${t('shop')}</button></section>
+<div class="pad"><input type="search" placeholder="${t('search')}" oninput="setF('q',this.value)">
+<div class="chips"><button class="chip on" data-c="" onclick="setF('cat','')">${t('all')}</button>${C.map(c=>`<button class="chip" data-c="${c.id}" onclick="setF('cat','${c.id}')">${esc(L(c,'name'))}</button>`).join('')}</div>
+<div class="chips">${['all','new','pop','sale'].map(k=>`<button class="chip" data-s="${k}" onclick="setF('sec','${k}')">${t(k)}</button>`).join('')}</div>
+<details><summary>${t('filters')}</summary><div class="fg"><input type="number" inputmode="numeric" placeholder="${t('from')}" oninput="setF('min',this.value)"><input type="number" inputmode="numeric" placeholder="${t('to')}" oninput="setF('max',this.value)"><select onchange="setF('size',this.value)"><option value="">${t('size')}: ${t('any')}</option>${opt(sz)}</select><select onchange="setF('color',this.value)"><option value="">${t('color')}: ${t('any')}</option>${opt(co)}</select></div></details>
+<div id="grid" class="grid"></div></div>`}
+function setF(k,v){F[k]=v;upd()}
+function upd(){document.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c==F.cat));document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s==F.sec));const r=filtered();$('#grid').innerHTML=r.length?r.map(card).join(''):`<p class="c" style="grid-column:1/-1">${t('empty')}</p>`}
+function card(p){const im=(p.images||[])[0],sale=p.old_price>p.price;
+return `<div class="card"><a href="#/p/${p.id}" class="im">${im?`<img loading="lazy" src="${esc(im)}" alt="">`:'<span>FAZO</span>'}${sale?`<em>-${Math.round(100-p.price/p.old_price*100)}%</em>`:''}</a><div class="ci"><a href="#/p/${p.id}">${esc(L(p,'name'))}</a><div class="pr">${fmt(p.price)} ${sale?`<s>${fmt(p.old_price)}</s>`:''}</div><div class="bt"><button class="gb" onclick="quick(${p.id},1)">${t('buy')}</button><button class="ob" onclick="quick(${p.id},0)">${t('add')}</button></div></div></div>`}
+function quick(id,buy){const p=P.find(x=>x.id==id);if(p.stock<=0)return toast(t('out'));if(p.sizes?.length||p.colors?.length){toast(t('pick'));location.hash='#/p/'+id;return}addCart(id,'','',1);if(buy)location.hash='#/checkout'}
+let cur=null,sel={};
+function vProduct(id){const p=P.find(x=>x.id==id&&x.active);if(!p)return nf();cur=p;sel={size:'',color:'',qty:1};const im=p.images||[],sale=p.old_price>p.price;
+const ch=k=>(p[k+'s']||[]).length?`<h4>${t(k)}</h4><div class="chips">${p[k+'s'].map((v,i)=>`<button class="chip" onclick="pick('${k}',${i},this)">${esc(v)}</button>`).join('')}</div>`:'';
+return `<div class="gal">${im.length?im.map(u=>`<img src="${esc(u)}" alt="">`).join(''):'<div class="ph">FAZO</div>'}</div><div class="pad"><h2>${esc(L(p,'name'))}</h2><div class="pr big">${fmt(p.price)} ${sale?`<s>${fmt(p.old_price)}</s>`:''}</div><p class="${p.stock>0?'ok':'no'}">${p.stock>0?t('in'):t('out')}</p><p>🚚 ${t('dl')}: ${esc(p.delivery_days||S.delivery_days||'—')}</p>${ch('size')}${ch('color')}<h4>${t('qty')}</h4><div class="qty"><button onclick="qtyP(-1)">−</button><b id="pq">1</b><button onclick="qtyP(1)">+</button></div><p class="desc">${esc(L(p,'desc'))}</p><div class="bt sticky"><button class="ob" onclick="pAdd(0)">${t('add')}</button><button class="gb" onclick="pAdd(1)">${t('order')}</button></div></div>`}
+function pick(k,i,el){sel[k]=cur[k+'s'][i];el.parentNode.querySelectorAll('.chip').forEach(b=>b.classList.remove('on'));el.classList.add('on')}
+function qtyP(d){sel.qty=Math.max(1,Math.min(20,sel.qty+d));$('#pq').textContent=sel.qty}
+function pAdd(buy){const p=cur;if(p.stock<=0)return toast(t('out'));if((p.sizes?.length&&!sel.size)||(p.colors?.length&&!sel.color))return toast(t('pick'));addCart(p.id,sel.size,sel.color,sel.qty);if(buy)location.hash='#/checkout'}
+function vCart(){const ls=lines();if(!ls.length)return `<div class="pad c"><h2>${t('cart')}</h2><p>${t('empty')}</p><br><a class="gb" href="#/">${t('back')}</a></div>`;
+return `<div class="pad"><h2>${t('cart')}</h2>${ls.map((l,i)=>{const im=(l.p.images||[])[0];return `<div class="ci2">${im?`<img src="${esc(im)}" alt="">`:'<div class="ph">F</div>'}<div style="flex:1"><a href="#/p/${l.id}">${esc(L(l.p,'name'))}</a><small>${esc([l.size,l.color].filter(Boolean).join(' · '))}</small><b>${fmt(l.p.price*l.qty)}</b><div class="qty"><button onclick="cq(${i},-1)">−</button><b>${l.qty}</b><button onclick="cq(${i},1)">+</button><button class="x" onclick="cq(${i},-99)">✕</button></div></div></div>`}).join('')}<div class="tot">${t('sub')}: <b>${fmt(sub())}</b></div><a class="gb full" href="#/checkout">${t('place')}</a></div>`}
+function cq(i,d){const l=cart[i];l.qty+=d;if(l.qty<=0)cart.splice(i,1);else l.qty=Math.min(l.qty,20);saveCart();route()}
+function vCheckout(){if(!lines().length)return vCart();
+const pms=[['card',1],['payme',S.payme_merchant_id],['click',S.click_service_id&&S.click_merchant_id]].filter(x=>x[1]);
+return `<form class="pad" onsubmit="submitOrder(event)"><h2>${t('place')}</h2><label>${t('name')}<input name="nm" required minlength="2" autocomplete="name"></label><label>${t('phone')}<input name="ph" type="tel" required minlength="9" placeholder="+998 90 123 45 67" autocomplete="tel"></label><label>${t('city')}<input name="ct" required></label><label>${t('addr')}<textarea name="ad" required minlength="3"></textarea></label><label>${t('note')}<input name="nt"></label>
+<h4>${t('dm')}</h4>${['courier','post','pickup'].map((d,i)=>`<label class="rad"><input type="radio" name="dl" value="${d}" ${i?'':'checked'} onchange="recalc()"><span>${t(d)}</span><b>${fmt(S['fee_'+d])}</b></label>`).join('')}
+<h4>${t('pm')}</h4>${pms.map(([k],i)=>`<label class="rad"><input type="radio" name="pm" value="${k}" ${i?'':'checked'}><span>${t(k)}</span></label>`).join('')}
+<p class="note">${esc(g('info_prepay'))}</p><div class="tot">${t('sub')}: ${fmt(sub())}<br>${t('deliv')}: <span id="df"></span><br>${t('total')}: <b id="tt"></b></div><button class="gb full" type="submit">${t('place')}</button></form>`}
+function recalc(){const f=+S['fee_'+document.querySelector('[name=dl]:checked').value]||0;$('#df').textContent=fmt(f);$('#tt').textContent=fmt(sub()+f)}
+async function submitOrder(e){e.preventDefault();const f=e.target.elements,btn=e.target.querySelector('[type=submit]');btn.disabled=true;
+const items=lines().map(l=>({id:l.id,size:l.size,color:l.color,qty:l.qty}));
+const{data,error}=await sb.rpc('place_order',{p:{name:f.nm.value.trim(),phone:f.ph.value.trim(),city:f.ct.value.trim(),address:f.ad.value.trim(),note:f.nt.value.trim(),delivery:f.dl.value,method:f.pm.value,items}});
+if(error){toast(t('err'));btn.disabled=false;return}
+localStorage.last=JSON.stringify({code:data.code,total:data.total});cart=[];saveCart();location.hash='#/pay/'+data.code}
+function vPay(code){let o={};try{o=JSON.parse(localStorage.last||'{}')}catch(e){}if(o.code!=code)return nf();const pm=[];
+if(S.card_number)pm.push(`<div class="box"><h4>${t('card')}</h4><div class="cn">${esc(S.card_number)}</div><p>${esc(S.card_holder||'')} ${esc(S.card_bank||'')}</p><button class="ob" onclick="navigator.clipboard.writeText('${esc(S.card_number).replace(/\D/g,'')}').then(()=>toast(t('copied')))">${t('copy')}</button></div>`);
+if(S.payme_merchant_id)pm.push(`<a class="box lnk" target="_blank" rel="noopener" href="https://checkout.paycom.uz/${btoa(`m=${S.payme_merchant_id};ac.${S.payme_account_field||'order_id'}=${code};a=${o.total*100}`)}">Payme</a>`);
+if(S.click_service_id&&S.click_merchant_id)pm.push(`<a class="box lnk" target="_blank" rel="noopener" href="https://my.click.uz/services/pay?service_id=${encodeURIComponent(S.click_service_id)}&merchant_id=${encodeURIComponent(S.click_merchant_id)}&amount=${o.total}&transaction_param=${code}">Click</a>`);
+if(!pm.length)pm.push(`<p class="note">${t('norek')}</p>`);
+return `<div class="pad"><h2>✓ ${t('ordnum')}${code}</h2><div class="tot">${t('total')}: <b>${fmt(o.total)}</b></div><p class="note">⏳ ${t('wait')}</p>${pm.join('')}<div class="box"><h4>${t('upl')}</h4><input type="file" id="rc" accept="image/*,application/pdf"><button class="gb full" onclick="sendRc('${code}')">${t('sendrc')}</button></div></div>`}
+const comp=f=>new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1100/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(r,'image/jpeg',.82)};i.onerror=()=>r(f);i.src=URL.createObjectURL(f)});
+async function sendRc(code){const f=$('#rc').files[0];if(!f)return toast(t('choose'));if(f.size>2e7)return toast('Max 20MB');
+const img=f.type.startsWith('image/'),b=img?await comp(f):f,path=`${code}/${Date.now()}.${img?'jpg':'pdf'}`;
+const u=await sb.storage.from('receipts').upload(path,b,{contentType:img?'image/jpeg':'application/pdf'});if(u.error)return toast(t('err'));
+const r=await sb.rpc('attach_receipt',{p_code:code,p_path:path});if(r.error)return toast(t('err'));
+$('#rc').closest('.box').innerHTML=`<p class="ok">✓ ${t('rcok')}</p>`}
+function vInfo(){const x=(h,b)=>b?`<div class="box"><h4>${h}</h4><p class="desc">${esc(b)}</p></div>`:'';
+return `<div class="pad"><h2>${t('info')}</h2>${x(t('days'),S.delivery_days)}<div class="box"><h4>${t('fees')}</h4>${['courier','post','pickup'].map(d=>`<p>${t(d)}: <b>${fmt(S['fee_'+d])}</b></p>`).join('')}</div>${x(t('dl'),g('info_delivery'))}${x(t('prepay'),g('info_prepay'))}${x(t('cancel'),g('info_cancel'))}${x(t('ret'),g('info_return'))}${x(t('contacts'),[S.contact_phone,S.contact_tg&&'Telegram: '+S.contact_tg,S.contact_wa&&'WhatsApp: '+S.contact_wa,S.contact_ig&&'Instagram: '+S.contact_ig].filter(Boolean).join('\n'))}</div>`}
+/* ---------- админ-панель ---------- */
+const ST={new:'Новый заказ',awaiting:'Ожидает оплаты',paid:'Оплата подтверждена',ordered:'Заказ оформлен в Турции',shipping:'В пути',arrived:'Прибыл в Узбекистан',courier:'Передан курьеру',delivered:'Доставлен',cancelled:'Отменён'};
+let aTab='orders',AP=[],AC=[],pim=[];
+const chk=r=>{if(r.error){toast(r.error.message);throw r.error}return r.data};
+async function vAdmin(){adm=true;const{data:{session}}=await sb.auth.getSession();
+if(!session){app.innerHTML=`<div class="login"><div class="logo">FAZO<b>MARKET</b></div><form onsubmit="login(event)"><input name="e" type="email" placeholder="Email" required autocomplete="username"><input name="p" type="password" placeholder="Пароль" required autocomplete="current-password"><button class="gb full">Войти</button></form><br><a href="#/">← На сайт</a></div>`;return}
+app.innerHTML=`<header><a href="#/" class="logo">FAZO<b>ADMIN</b></a><button onclick="logout()">Выйти</button></header><nav class="tabs">${[['orders','Заказы'],['products','Товары'],['cats','Категории'],['cust','Клиенты'],['stats','Статистика'],['set','Настройки'],['pw','Пароль']].map(([k,l])=>`<button data-t="${k}" onclick="aGo('${k}')">${l}</button>`).join('')}</nav><div id="ac" class="pad"></div>`;aGo(aTab)}
+async function login(e){e.preventDefault();const f=e.target.elements,r=await sb.auth.signInWithPassword({email:f.e.value.trim(),password:f.p.value});if(r.error)return toast('Неверный email или пароль');vAdmin()}
+async function logout(){await sb.auth.signOut();vAdmin()}
+function aGo(k){aTab=k;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==k));$('#ac').innerHTML='…';({orders:aOrders,products:aProducts,cats:aCats,cust:aCust,stats:aStats,set:aSet,pw:aPw})[k]()}
+async function aOrders(){const d=chk(await sb.from('orders').select('id,code,total,status,payment_status,created_at,customers(name,phone)').order('created_at',{ascending:false}).limit(200));
+$('#ac').innerHTML=d.length?d.map(o=>`<div class="row" onclick="aOrder(${o.id})"><div><b>#${o.code}</b> ${esc(o.customers?.name)}<br><small>${new Date(o.created_at).toLocaleString('ru-RU')}</small></div><div class="r"><b>${fmt(o.total)}</b><br><span class="bd ${o.payment_status}">${o.payment_status=='paid'?'оплачен':'не оплачен'}</span><br><small>${ST[o.status]||o.status}</small></div></div>`).join(''):'<p class="c">Заказов пока нет</p>'}
+async function aOrder(id){const o=chk(await sb.from('orders').select('*,customers(*),order_items(*),payments(*)').eq('id',id).single());const pay=(o.payments||[])[0];let rc='';
+if(pay?.receipt_path){const s=await sb.storage.from('receipts').createSignedUrl(pay.receipt_path,3600);if(s.data)rc=`<a class="gb" target="_blank" rel="noopener" href="${s.data.signedUrl}">Открыть чек</a>`}
+$('#ac').innerHTML=`<button class="chip" onclick="aGo('orders')">← Назад</button><h3>Заказ #${o.code}</h3><div class="box">👤 ${esc(o.customers?.name)}<br>📞 <a href="tel:${esc(o.customers?.phone)}">${esc(o.customers?.phone)}</a><br>📍 ${esc(o.city)}, ${esc(o.address)}<br>🚚 ${t(o.delivery_method)}: ${fmt(o.delivery_fee)}<br>💳 ${esc(o.payment_method)}${o.note?'<br>💬 '+esc(o.note):''}</div>
+<div class="box">${o.order_items.map(i=>`${esc(i.name)} (${esc([i.size,i.color].filter(Boolean).join(', ')||'—')}) × ${i.qty} — ${fmt(i.price*i.qty)}`).join('<br>')}<hr><b>Итого: ${fmt(o.total)}</b></div>
+<div class="box">Оплата: <b>${o.payment_status=='paid'?'подтверждена':pay?.receipt_path?'чек получен, ждёт проверки':'не получена'}</b><br><br>${rc}</div>
+${o.payment_status!='paid'&&o.status!='cancelled'?`<button class="gb full" onclick="confirmPay(${id})">✓ Подтвердить оплату</button>`:''}
+<label style="margin-top:14px">Статус заказа<select id="ns">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${k==o.status?'selected':''}>${v}</option>`).join('')}</select></label><button class="ob full" onclick="setSt(${id})">Сохранить статус</button>${o.status!='cancelled'?`<button class="dg full" onclick="cancelO(${id})">Отменить заказ</button>`:''}`}
+async function confirmPay(id){if(!confirm('Деньги получены и проверены?'))return;chk(await sb.from('payments').update({status:'confirmed',confirmed_at:new Date().toISOString()}).eq('order_id',id));chk(await sb.from('orders').update({payment_status:'paid',status:'paid'}).eq('id',id));toast('Оплата подтверждена');aOrder(id)}
+async function setSt(id){const v=$('#ns').value;if(v=='paid')return confirmPay(id);if(v=='cancelled')return cancelO(id);chk(await sb.from('orders').update({status:v}).eq('id',id));toast('Статус сохранён');aOrder(id)}
+async function cancelO(id){if(!confirm('Отменить заказ?'))return;chk(await sb.from('orders').update({status:'cancelled'}).eq('id',id));toast('Заказ отменён');aOrder(id)}
+async function aCust(){const d=chk(await sb.from('customers').select('*').order('created_at',{ascending:false}));$('#ac').innerHTML=d.length?d.map(c=>`<div class="row" style="cursor:default"><div><b>${esc(c.name)}</b><br><small>${new Date(c.created_at).toLocaleDateString('ru-RU')}</small></div><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></div>`).join(''):'<p class="c">Клиентов пока нет</p>'}
+async function aStats(){const o=chk(await sb.from('orders').select('total,status,payment_status')),{count}=await sb.from('customers').select('*',{count:'exact',head:true});
+const ok=o.filter(x=>x.status!='cancelled'),sum=a=>a.reduce((s,x)=>s+Number(x.total),0),by={};o.forEach(x=>by[x.status]=(by[x.status]||0)+1);
+$('#ac').innerHTML=`<div class="grid"><div class="box"><small>Заказов</small><h2>${o.length}</h2></div><div class="box"><small>Клиентов</small><h2>${count||0}</h2></div><div class="box"><small>Сумма заказов</small><h3>${fmt(sum(ok))}</h3></div><div class="box"><small>Оплачено</small><h3>${fmt(sum(ok.filter(x=>x.payment_status=='paid')))}</h3></div></div><div class="box"><h4>По статусам</h4>${Object.entries(by).map(([k,v])=>`${ST[k]||k}: <b>${v}</b>`).join('<br>')||'—'}</div>`}
+async function aProducts(){AP=chk(await sb.from('products').select('*').order('created_at',{ascending:false}));$('#ac').innerHTML=`<button class="gb full" onclick="pForm()">+ Добавить товар</button>`+AP.map(p=>`<div class="row" onclick="pForm(${p.id})"><img class="th" src="${esc((p.images||[])[0]||'')}" alt="" onerror="this.style.visibility='hidden'"><div style="flex:1"><b>${esc(p.name_ru)}</b><br><small>${fmt(p.price)} · склад: ${p.stock}${p.active?'':' · скрыт'}</small></div></div>`).join('')}
+async function pForm(id){const p=id?AP.find(x=>x.id==id):{images:[],sizes:[],colors:[],stock:10,active:true};pim=[...(p.images||[])];AC=chk(await sb.from('categories').select('*').order('sort'));const v=k=>esc(p[k]??'');
+$('#ac').innerHTML=`<button class="chip" onclick="aGo('products')">← Назад</button><form onsubmit="pSave(event,${id||0})"><h3>${id?'Редактировать товар':'Новый товар'}</h3><label>Категория<select name="category_id">${AC.map(c=>`<option value="${c.id}" ${c.id==p.category_id?'selected':''}>${esc(c.name_ru)}</option>`).join('')}</select></label>
+<label>Название (рус)<input name="name_ru" required value="${v('name_ru')}"></label><label>Название (узб)<input name="name_uz" value="${v('name_uz')}"></label><label>Описание (рус)<textarea name="desc_ru" rows="3">${v('desc_ru')}</textarea></label><label>Описание (узб)<textarea name="desc_uz" rows="3">${v('desc_uz')}</textarea></label>
+<label>Цена, сум<input name="price" type="number" min="0" required value="${v('price')}"></label><label>Старая цена (если есть скидка)<input name="old_price" type="number" min="0" value="${v('old_price')}"></label>
+<div class="fg"><input id="dp" type="number" placeholder="Скидка, %"><button type="button" class="ob" onclick="applyDisc(this.form)">Применить скидку</button></div>
+<label>Размеры через запятую (S, M, L или 38, 39)<input name="sizes" value="${esc((p.sizes||[]).join(', '))}"></label><label>Цвета через запятую<input name="colors" value="${esc((p.colors||[]).join(', '))}"></label>
+<label>Количество на складе<input name="stock" type="number" min="0" required value="${v('stock')}"></label><label>Срок доставки (пусто = общий срок)<input name="delivery_days" value="${v('delivery_days')}"></label>
+<label class="rad"><input type="checkbox" name="is_new" ${p.is_new?'checked':''}>Новинка</label><label class="rad"><input type="checkbox" name="is_popular" ${p.is_popular?'checked':''}>Популярный</label><label class="rad"><input type="checkbox" name="active" ${p.active?'checked':''}>Показывать на сайте</label>
+<h4>Фотографии</h4><div id="pim" class="chips"></div><input type="file" accept="image/*" multiple onchange="pUp(this)"><button class="gb full">Сохранить</button>${id?`<button type="button" class="dg full" onclick="pDel(${id})">Удалить товар</button>`:''}</form>`;pimR()}
+function pimR(){$('#pim').innerHTML=pim.map((u,i)=>`<div class="pim"><img src="${esc(u)}" alt=""><button type="button" onclick="pim.splice(${i},1);pimR()">✕</button></div>`).join('')}
+async function pUp(inp){toast('Загрузка…');let n=0;for(const f of inp.files){const b=await comp(f),path=`${Date.now()}-${n++}.jpg`,u=await sb.storage.from('products').upload(path,b,{contentType:'image/jpeg'});if(u.error){toast(u.error.message);continue}pim.push(sb.storage.from('products').getPublicUrl(path).data.publicUrl)}inp.value='';pimR();toast('Фото загружено')}
+function applyDisc(f){const pct=+$('#dp').value,base=+f.old_price.value||+f.price.value;if(!base||pct<=0||pct>=100)return toast('Укажите цену и скидку от 1 до 99%');f.old_price.value=base;f.price.value=Math.round(base*(1-pct/100));toast('Скидка применена — нажмите «Сохранить»')}
+async function pSave(e,id){e.preventDefault();const f=e.target.elements,ls=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
+if(!f.category_id.value)return toast('Сначала создайте категорию');
+const row={category_id:+f.category_id.value,name_ru:f.name_ru.value.trim(),name_uz:f.name_uz.value.trim(),desc_ru:f.desc_ru.value,desc_uz:f.desc_uz.value,price:+f.price.value,old_price:f.old_price.value?+f.old_price.value:null,sizes:ls(f.sizes.value),colors:ls(f.colors.value),stock:+f.stock.value,delivery_days:f.delivery_days.value.trim(),is_new:f.is_new.checked,is_popular:f.is_popular.checked,active:f.active.checked,images:pim};
+chk(id?await sb.from('products').update(row).eq('id',id):await sb.from('products').insert(row));toast('Сохранено');aGo('products')}
+async function pDel(id){if(!confirm('Удалить товар навсегда?'))return;chk(await sb.from('products').delete().eq('id',id));toast('Удалено');aGo('products')}
+async function aCats(){AC=chk(await sb.from('categories').select('*').order('sort'));$('#ac').innerHTML=AC.map(c=>`<div class="box"><input id="cr${c.id}" value="${esc(c.name_ru)}"><input id="cu${c.id}" value="${esc(c.name_uz)}"><div class="bt"><button class="gb" onclick="cSave(${c.id})">Сохранить</button><button class="dg" onclick="cDel(${c.id})">Удалить</button></div></div>`).join('')+`<div class="box"><h4>Новая категория</h4><input id="nr" placeholder="Название (рус)"><input id="nu" placeholder="Nomi (узб)"><button class="gb full" onclick="cAdd()">Добавить</button></div>`}
+async function cSave(id){chk(await sb.from('categories').update({name_ru:$('#cr'+id).value.trim(),name_uz:$('#cu'+id).value.trim()}).eq('id',id));toast('Сохранено')}
+async function cDel(id){if(!confirm('Удалить категорию? Товары останутся, но без категории.'))return;chk(await sb.from('categories').delete().eq('id',id));aCats()}
+async function cAdd(){const r=$('#nr').value.trim();if(!r)return toast('Введите название');chk(await sb.from('categories').insert({name_ru:r,name_uz:$('#nu').value.trim(),sort:Math.max(0,...AC.map(c=>c.sort))+1}));aCats()}
+const SF=[['Доставка',[['fee_courier','Стоимость: курьер, сум'],['fee_post','Стоимость: почта, сум'],['fee_pickup','Стоимость: самовывоз, сум'],['delivery_days','Срок доставки из Турции (например: 15–25 дней)']]],
+['Оплата',[['card_number','Номер карты'],['card_holder','Владелец карты'],['card_bank','Банк'],['payme_merchant_id','Payme: Merchant ID'],['payme_account_field','Payme: имя поля заказа'],['click_service_id','Click: Service ID'],['click_merchant_id','Click: Merchant ID']]],
+['Контакты и баннер',[['contact_phone','Телефон'],['contact_tg','Telegram (username)'],['contact_wa','WhatsApp (номер)'],['contact_ig','Instagram (username)'],['hero_image','Ссылка на фото баннера']]],
+['Telegram-уведомления',[['secret_tg_token','Bot Token','p'],['tg_chat_id','Chat ID']]],
+['Тексты «Доставка и оплата»',[['info_delivery_ru','Доставка (рус)','t'],['info_delivery_uz','Доставка (узб)','t'],['info_prepay_ru','Предоплата (рус)','t'],['info_prepay_uz','Предоплата (узб)','t'],['info_cancel_ru','Отмена (рус)','t'],['info_cancel_uz','Отмена (узб)','t'],['info_return_ru','Возврат (рус)','t'],['info_return_uz','Возврат (узб)','t']]]];
+async function aSet(){const d=chk(await sb.from('admin_settings').select('*')),s=Object.fromEntries(d.map(r=>[r.key,r.value]));
+$('#ac').innerHTML=SF.map(([h,fs])=>`<div class="box"><h4>${h}</h4>${fs.map(([k,l,ty])=>`<label>${l}${ty=='t'?`<textarea id="s_${k}" rows="3">${esc(s[k])}</textarea>`:`<input id="s_${k}" ${ty=='p'?'type="password" autocomplete="off"':''} value="${esc(s[k])}">`}</label>`).join('')}</div>`).join('')+`<button class="gb full" onclick="sSave()">Сохранить настройки</button><button class="ob full" onclick="tgTest()">Проверить Telegram</button>`}
+async function sSave(){const rows=SF.flatMap(x=>x[1]).map(([k])=>({key:k,value:$('#s_'+k).value.trim()}));chk(await sb.from('admin_settings').upsert(rows));toast('Настройки сохранены')}
+async function tgTest(){await sSave();chk(await sb.rpc('tg_test'));toast('Тест отправлен — проверьте Telegram')}
+function aPw(){$('#ac').innerHTML=`<form class="box" onsubmit="pwSave(event)"><h4>Сменить пароль</h4><input name="p" type="password" minlength="8" required placeholder="Новый пароль (от 8 символов)" autocomplete="new-password"><button class="gb full">Сменить пароль</button></form>`}
+async function pwSave(e){e.preventDefault();const r=await sb.auth.updateUser({password:e.target.elements.p.value});if(r.error)return toast(r.error.message);e.target.reset();toast('Пароль изменён')}
+/* ---------- запуск ---------- */
+let sb;
+(async()=>{
+if(typeof SB_URL=='undefined'||SB_URL.startsWith('PASTE')||SB_KEY.startsWith('PASTE')){app.innerHTML='<div class="pad c"><div class="logo">FAZO<b>MARKET</b></div><p class="note">Укажите SB_URL и SB_KEY в файле config.js (см. README).</p></div>';return}
+sb=supabase.createClient(SB_URL,SB_KEY);
+try{await load()}catch(e){app.innerHTML='<div class="pad c"><div class="logo">FAZO<b>MARKET</b></div><p class="note">Не удалось подключиться к базе. Проверьте config.js и что schema.sql выполнен.</p></div>';return}
+route()})();
+addEventListener('hashchange',()=>{if(sb)route()});
+</script></body></html>
